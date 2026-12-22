@@ -9,6 +9,18 @@ test_that("all parts are lowercase (except some)", {
   }
 })
 
+test_that("all parts of speech are documented in README.md", {
+  readme_path <- system.file("README.md", package = "praise")
+  expect_true(nzchar(readme_path))
+  readme_text <- paste(readLines(readme_path, warn = FALSE), collapse = "\n")
+  for (p in names(praise_parts)) {
+    expect_true(
+      grepl(paste0('"', p, '"'), readme_text, fixed = TRUE),
+      info = p
+    )
+  }
+})
+
 context("templating")
 
 test_that("template without praise word", {
